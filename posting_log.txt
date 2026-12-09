@@ -103,3 +103,23 @@ Which Digital Public Infrastructure layer has impressed you most?
 #DigitalIndia #UPI #Innovation #Fintech #IndianStartups
 [2026-12-09 04:57:41 IST] --------------------------------------------------
 [2026-12-09 04:57:46 IST] Published live to AkhandBharat2.0! Response: {"id": "122236714250332188", "post_id": "262296046978291_122236714268332188"}
+[2026-12-09 22:41:33 IST] ================================================================
+[2026-12-09 22:41:33 IST] Page: AkhandBharat2.0 (262296046978291) | ID=fb_e_002 | Day 2 | Evening (Founder & Innovation Story)
+[2026-12-09 22:41:33 IST] Pillar: Hiring & Culture | Topic: Hire Builders Who Care About the Mission, Not Just the Title
+[2026-12-09 22:41:33 IST] --------------------------------------------------
+[2026-12-09 22:41:33 IST] Early-stage startups don't break from lack of ideas.
+They break when nobody wants to take ownership outside their job description.
+
+What to look for in your first 10 startup hires:
+
+1. High Agency: They find the missing answer without waiting for a 10-page spec.
+2. Proof of Initiative: Side projects, open-source tools, local clubs built from scratch.
+3. Low Ego, High Curiosity: Happy to write code in the morning and answer support tickets in the afternoon.
+
+Ten missionaries will always out-build a hundred mercenaries.
+
+What is the #1 trait you look for in an early-stage teammate?
+
+#StartupHiring #CompanyCulture #Leadership #TeamBuilding #Founders
+[2026-12-09 22:41:33 IST] --------------------------------------------------
+[2026-12-09 22:41:33 IST] Failed to publish fb_e_002: {"error": {"message": "Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page.", "type": "OAuthException", "code": 190, "fbtrace_id": "AYQsuA64HEDYfFhMXC17v7L"}}

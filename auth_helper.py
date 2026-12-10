@@ -36,23 +36,28 @@ def verify():
         print(f"[ERROR] Verification failed: {json.dumps(data)}")
 
 
-def setup():
+def setup(system_user: bool = False):
     print("=" * 64)
     print("FACEBOOK PAGE AUTH SETUP (AkhandBharat2.0)")
     print("=" * 64)
-    print("Required Graph API Explorer permissions:")
+    print("Required permissions:")
     print("  pages_show_list, pages_manage_posts, pages_read_engagement\n")
 
     app_id = input("Meta App ID [40429074176737549]: ").strip() or "40429074176737549"
-    app_secret = input("Meta App Secret (needed for never-expiring Page token, Enter to skip): ").strip()
-    user_token = input("Paste User Access Token (from Graph API Explorer): ").strip()
+    if system_user:
+        print("[SYSTEM USER MODE] Paste your non-expiring Business System User token.")
+        user_token = input("Paste System User Access Token: ").strip()
+        app_secret = ""
+    else:
+        app_secret = input("Meta App Secret (needed for never-expiring Page token, Enter to skip): ").strip()
+        user_token = input("Paste User Access Token (or System User Token): ").strip()
 
     if not user_token:
         print("Aborted.")
         return
 
     token_to_use = user_token
-    if app_id and app_secret:
+    if app_id and app_secret and not system_user:
         ex = requests.get(
             f"{API_BASE}/oauth/access_token",
             params={
@@ -83,6 +88,20 @@ def setup():
     if not page_obj and pages_resp.get("data"):
         page_obj = pages_resp["data"][0]
 
+    # Direct fallback for System User tokens scoped specifically to DEFAULT_PAGE_ID
+    if not page_obj or "access_token" not in page_obj:
+        direct = requests.get(
+            f"{API_BASE}/{DEFAULT_PAGE_ID}",
+            params={"fields": "id,name,access_token", "access_token": token_to_use},
+            timeout=20,
+        ).json()
+        if "id" in direct:
+            page_obj = {
+                "id": direct["id"],
+                "name": direct.get("name", "AkhandBharat2.0"),
+                "access_token": direct.get("access_token") or token_to_use,
+            }
+
     if not page_obj or "access_token" not in page_obj:
         print(f"[ERROR] Could not retrieve Page Access Token: {json.dumps(pages_resp)}")
         return
@@ -96,10 +115,12 @@ def setup():
     with open(CREDS_FILE, "w", encoding="utf-8") as f:
         json.dump(creds, f, indent=2)
     print(f"[SUCCESS] Saved Page Access Token for '{page_obj['name']}' ({page_obj['id']}) to credentials.json")
+    print("Remember to update GitHub Secret FB_PAGE_ACCESS_TOKEN on SatyamRoy007/facebook-autoposter!")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--system-user", action="store_true", help="Save a non-expiring Meta Business System User token")
     args = parser.parse_args()
-    verify() if args.verify else setup()
+    verify() if args.verify else setup(system_user=args.system_user)

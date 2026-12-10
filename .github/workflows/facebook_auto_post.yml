@@ -46,6 +46,7 @@ jobs:
           fi
 
       - name: Clean generated images & commit updated history
+        if: always()
         run: |
           rm -f images/*.png
           git config --global user.name "github-actions[bot]"

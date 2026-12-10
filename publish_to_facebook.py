@@ -9,6 +9,7 @@ Publishes 2 Startup & Innovation posts daily (09:00 AM & 05:30 PM) for 1 year (7
 import argparse
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -149,14 +150,14 @@ def main():
 
     if not creds["page_access_token"]:
         log("[SETUP REQUIRED] Missing 'page_access_token' in credentials.json. Run auth_helper.py first.")
-        return
+        sys.exit(1)
 
     try:
         res = publish_to_page(creds["page_id"], creds["page_access_token"], post, image_path)
         log(f"Published live to {creds['page_name']}! Response: {json.dumps(res)}")
         save_history({
             "id": post["id"],
-            "published_at": datetime.now().isoformat(),
+            "published_at": datetime.now(IST).isoformat(),
             "page_id": creds["page_id"],
             "page_name": creds["page_name"],
             "topic": post["topic"],
@@ -165,6 +166,7 @@ def main():
         })
     except Exception as exc:
         log(f"Failed to publish {post['id']}: {exc}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
